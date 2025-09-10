@@ -16,7 +16,7 @@ public class MessageConsumer {
 
     private final WidgetEventHandler widgetEventHandler;
 
-    /**
+
     @KafkaListener(
             topics = {"widgetEvent"},
             groupId = "KafkaErrorHandlingMessageConsumer-e37fd1d2",
@@ -27,8 +27,8 @@ public class MessageConsumer {
     public void handleWidget(ConsumerRecord<Long, String> record) {
         widgetEventHandler.handle(record);
     }
-     **/
 
+/**
     @KafkaListener(
             topics = {"widgetEvent"},
             groupId = "KafkaErrorHandlingMessageConsumer-e37fd1d2",
@@ -39,7 +39,7 @@ public class MessageConsumer {
     public void handleWidget(List<ConsumerRecord<Long, String>> records) {
         records.forEach(r -> widgetEventHandler.handle(r));
     }
-
+**/
     @PostConstruct
     public void postConstruct() {
         System.out.println("MessageConsumer has been initialized");

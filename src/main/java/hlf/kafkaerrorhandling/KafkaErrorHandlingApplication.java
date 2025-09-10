@@ -41,8 +41,9 @@ public class KafkaErrorHandlingApplication {
 		return new KafkaListenerErrorHandler() {
 			@Override
 			public Object handleError(Message<?> message, ListenerExecutionFailedException exception) {
-				System.out.println("oops. " + message.getPayload().toString());
-				return null;
+				throw new RuntimeException("Big oops exception");
+//				System.out.println("oops. " + message.getPayload().toString());
+//				return null;
 			}
 		};
 	}
@@ -61,7 +62,7 @@ public class KafkaErrorHandlingApplication {
 			}
 		};
 
-		var errorHandler = new DefaultErrorHandler(recoverer, new FixedBackOff(200l, 3));
+		var errorHandler = new DefaultErrorHandler(recoverer, new FixedBackOff(200l, 1));
 		listenerFactory.setCommonErrorHandler(errorHandler);
 		return listenerFactory;
 	}
@@ -69,7 +70,7 @@ public class KafkaErrorHandlingApplication {
 	@Bean
 	public IdCapturingWidgetEventHandler widgetEventHandler() {
 		var def = new DefaultWidgetEventHandler();
-		var flaky = new FlakyWidgetEventHandler(def, 10);
+		var flaky = new FlakyWidgetEventHandler(def, 50);
 		return new IdCapturingWidgetEventHandler(flaky);
 	}
 }
